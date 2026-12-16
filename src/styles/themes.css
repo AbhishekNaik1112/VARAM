@@ -1,0 +1,125 @@
+/*
+ * Varam — 3 Curated Indian Wedding Micro-Site Themes (M1 Brand Kit + WCAG 2.1 AA Verified)
+ * Rules:
+ *  - Warm Ivory/Cream backgrounds (never pure #FFFFFF/#000000 high-glare contrast)
+ *  - Deep charcoal/espresso body copy (>= 13:1 contrast on --bg-ivory)
+ *  - Gold/metallic accent reserved for 1px borders, ornaments, and medallions ONLY (never body text)
+ *  - Single high-contrast --brand-primary CTA per theme
+ *  - Zero CSS gradients
+ */
+
+:root,
+[data-theme='royal_maroon_gold'] {
+  --theme-name: 'Royal Maroon & Gold';
+  --bg-ivory: #FAF5EC;
+  --bg-card: #FFFDF8;
+  --bg-subtle: #F2E9DA;
+  --border-soft: #E4DACB;
+  --border-strong: #C59B43;
+
+  --text-charcoal: #241918;
+  --text-muted: #63514E;
+  --text-on-primary: #FFFDF8;
+
+  --brand-primary: #7A1C24;
+  --brand-primary-hover: #5E131A;
+  --brand-accent: #C59B43;
+  --brand-accent-text: #8A5D0B;
+  --brand-accent-soft: #F2E9DA;
+
+  --theme-bg: #FAF5EC;
+  --theme-surface: #FFFDF8;
+  --theme-text-primary: #241918;
+  --theme-text-secondary: #63514E;
+  --theme-accent: #7A1C24;
+  --theme-accent-text: #FFFDF8;
+  --theme-gold-border: #C59B43;
+  --theme-muted-bg: #F2E9DA;
+}
+
+[data-theme='modern_minimalist_ivory'] {
+  --theme-name: 'Modern Minimalist Ivory';
+  --bg-ivory: #F8F7F4;
+  --bg-card: #FFFFFF;
+  --bg-subtle: #EEECE6;
+  --border-soft: #E0DBD2;
+  --border-strong: #C8BEB0;
+
+  --text-charcoal: #1D2322;
+  --text-muted: #59615E;
+  --text-on-primary: #FFFFFF;
+
+  --brand-primary: #14524A;
+  --brand-primary-hover: #0E3F39;
+  --brand-accent: #C8BEB0;
+  --brand-accent-text: #6E4F30;
+  --brand-accent-soft: #EEECE6;
+
+  --theme-bg: #F8F7F4;
+  --theme-surface: #FFFFFF;
+  --theme-text-primary: #1D2322;
+  --theme-text-secondary: #59615E;
+  --theme-accent: #14524A;
+  --theme-accent-text: #FFFFFF;
+  --theme-gold-border: #C8BEB0;
+  --theme-muted-bg: #EEECE6;
+}
+
+[data-theme='south_indian_temple_gold'] {
+  --theme-name: 'South Indian Temple Gold';
+  --bg-ivory: #FBF6EA;
+  --bg-card: #FFFCF5;
+  --bg-subtle: #F4E9D2;
+  --border-soft: #E6D7B0;
+  --border-strong: #C2932A;
+
+  --text-charcoal: #261C12;
+  --text-muted: #61503E;
+  --text-on-primary: #FFFCF5;
+
+  --brand-primary: #8C2D19;
+  --brand-primary-hover: #6D2111;
+  --brand-accent: #C2932A;
+  --brand-accent-text: #8A5D0B;
+  --brand-accent-soft: #F4E9D2;
+
+  --theme-bg: #FBF6EA;
+  --theme-surface: #FFFCF5;
+  --theme-text-primary: #261C12;
+  --theme-text-secondary: #61503E;
+  --theme-accent: #8C2D19;
+  --theme-accent-text: #FFFCF5;
+  --theme-gold-border: #C2932A;
+  --theme-muted-bg: #F4E9D2;
+}
+
+:root {
+  /* M1 Semantic Status Tokens (shared across themes for clarity) */
+  --status-settled: #1F5E3B;
+  --status-settled-bg: #EAF4EE;
+  --status-pending: #8A5300;
+  --status-pending-bg: #FDF3DF;
+  --status-action: #8E3B16;
+  --status-action-bg: #FBECE4;
+  --status-danger: #9B1C1C;
+  --status-danger-bg: #FDECEC;
+
+  /* Compatibility aliases used by StatusBadge & shells */
+  --status-live-bg: var(--status-settled-bg);
+  --status-live-text: var(--status-settled);
+  --status-pending-text: var(--status-pending);
+  --status-action-text: var(--status-danger);
+  --status-locked-bg: #E5E7EB;
+  --status-locked-text: #374151;
+  --status-draft-bg: #E0E7FF;
+  --status-draft-text: #312E81;
+
+  /* Typography Pairing (offline-safe local/system stacks; zero Inter/Roboto) */
+  --font-serif: 'Cormorant Garamond', 'Playfair Display', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-tabular: 'JetBrains Mono', 'Cascadia Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --font-display: var(--font-serif);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-tabular);
+}

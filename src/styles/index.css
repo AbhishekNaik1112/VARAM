@@ -1,0 +1,47 @@
+@import 'tailwindcss';
+@import './themes.css';
+
+@theme inline {
+  --color-ivory: var(--bg-ivory);
+  --color-card: var(--bg-card);
+  --color-subtle: var(--bg-subtle);
+  --color-border-soft: var(--border-soft);
+  --color-border-strong: var(--border-strong);
+  --color-charcoal: var(--text-charcoal);
+  --color-muted: var(--text-muted);
+  --color-on-primary: var(--text-on-primary);
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-primary-hover: var(--brand-primary-hover);
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-accent-text: var(--brand-accent-text);
+  --color-brand-accent-soft: var(--brand-accent-soft);
+
+  --font-display: var(--font-serif);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-tabular);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-ivory);
+    color: var(--text-charcoal);
+    font-family: var(--font-body);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-serif);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+}
+
+.tabular-money,
+.tabular-nums-inr {
+  font-family: var(--font-tabular);
+  font-variant-numeric: tabular-nums;
+}
