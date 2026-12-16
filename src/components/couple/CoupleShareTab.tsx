@@ -34,6 +34,16 @@ export function CoupleShareTab({ wedding }: CoupleShareTabProps) {
           <div className="text-xs font-semibold break-words [overflow-wrap:anywhere]" style={{ color: 'var(--text-charcoal)' }}>
             Scan for Events, RSVP &amp; Blessings • varam.in/{wedding.slug}
           </div>
+          {typeof window !== 'undefined' && window.location?.origin && (
+            <a
+              data-testid="couple-live-share-url"
+              href={`/${wedding.slug}`}
+              className="block text-[11px] font-mono underline break-all"
+              style={{ color: 'var(--brand-primary)' }}
+            >
+              {window.location.origin}/{wedding.slug}
+            </a>
+          )}
           <p className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
             High-contrast modules with 4-module quiet zone for crisp wedding card &amp; table-tent printing.
           </p>
