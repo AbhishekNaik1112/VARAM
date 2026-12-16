@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Palette, RotateCcw, ShieldAlert, Sparkles, UserCheck, Users } from 'lucide-react';
+import { Database, KeyRound, Palette, RotateCcw, ShieldAlert, Sparkles, UserCheck, Users } from 'lucide-react';
 import { usePlatformStore } from '../../state/usePlatformStore.tsx';
 import type { SurfaceMode, ThemeId } from '../../types/platform.ts';
+import { AuthModal } from './AuthModal.tsx';
 import { StatusBadge } from './StatusBadge.tsx';
 
 export const THEME_OPTIONS: Array<{ id: ThemeId; label: string }> = [
@@ -34,12 +35,20 @@ export function PrototypeHeader({
     state,
     activeWedding,
     backendStatus,
+    dataMode,
+    setDataMode,
+    authUser,
+    liveSyncError,
+    clearLiveSyncError,
+    loginToApi,
+    logoutFromApi,
     switchActiveSurface,
     selectWedding,
     resetDemoData,
   } = usePlatformStore();
 
   const [showResetModal, setShowResetModal] = useState(false);
+  const [showAuthModal, setShowAuthModal] = useState(false);
 
   useEffect(() => {
     if (!showResetModal) {
@@ -95,12 +104,36 @@ export function PrototypeHeader({
                 <span className="break-words">Interactive Prototype — Simulated Data Only (No Live Payments/DB)</span>
               </span>
               {backendStatus === 'connected' && (
-                <span
-                  data-testid="nav-api-status"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/40 bg-emerald-950/70 px-2.5 py-1 text-[11px] font-semibold text-emerald-200"
-                >
-                  D1 Live API Connected
-                </span>
+                <>
+                  <span
+                    data-testid="nav-api-status"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/40 bg-emerald-950/70 px-2.5 py-1 text-[11px] font-semibold text-emerald-200"
+                  >
+                    D1 Live API Connected
+                  </span>
+                  <button
+                    type="button"
+                    data-testid="nav-mode-toggle"
+                    onClick={() => setDataMode(dataMode === 'live' ? 'demo' : 'live')}
+                    className={`inline-flex items-center gap-1.5 min-h-[34px] rounded-md border px-2.5 py-1 text-[11px] font-semibold cursor-pointer ${
+                      dataMode === 'live'
+                        ? 'border-emerald-400 bg-emerald-700/80 text-white'
+                        : 'border-stone-500 bg-stone-800 text-stone-200 hover:bg-stone-700'
+                    }`}
+                  >
+                    <Database className="h-3 w-3" aria-hidden="true" />
+                    <span>{dataMode === 'live' ? 'Mode: Live D1' : 'Mode: Demo'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-testid="nav-auth-btn"
+                    onClick={() => setShowAuthModal(true)}
+                    className="inline-flex items-center gap-1.5 min-h-[34px] rounded-md border border-stone-500 bg-stone-800 px-2.5 py-1 text-[11px] font-semibold text-stone-100 hover:bg-stone-700 cursor-pointer"
+                  >
+                    <KeyRound className="h-3 w-3 text-amber-300" aria-hidden="true" />
+                    <span>{authUser ? `${authUser.fullName} (${authUser.role})` : 'Sign In'}</span>
+                  </button>
+                </>
               )}
             </div>
 
@@ -205,8 +238,33 @@ export function PrototypeHeader({
               <span className="font-mono text-amber-200">varam.in/{activeWedding.slug}</span>
             </div>
           </nav>
+
+          {liveSyncError && (
+            <div
+              data-testid="live-api-error-banner"
+              role="alert"
+              className="mt-2.5 flex items-center justify-between gap-2 rounded-lg border border-rose-400/50 bg-rose-950/80 px-3 py-2 text-xs text-rose-100"
+            >
+              <span>{liveSyncError}</span>
+              <button
+                type="button"
+                onClick={clearLiveSyncError}
+                className="underline text-[11px] font-semibold cursor-pointer shrink-0"
+              >
+                Dismiss
+              </button>
+            </div>
+          )}
         </div>
       </header>
+
+      <AuthModal
+        open={showAuthModal}
+        authUser={authUser}
+        onLogin={loginToApi}
+        onLogout={logoutFromApi}
+        onClose={() => setShowAuthModal(false)}
+      />
 
       {showResetModal && (
         <div

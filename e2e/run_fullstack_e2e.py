@@ -93,7 +93,7 @@ def main() -> int:
         print(f"[fullstack-e2e] /api/health OK: {health}")
         assert health["weddingsCount"] == 6, f"Expected 6 seeded weddings, got {health}"
 
-        # 1. Browser check via Playwright
+        # 1. Browser check via Playwright (home + shareable routes + Live D1 toggle + AuthModal)
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True)
             page = browser.new_page(viewport={"width": 1280, "height": 800})
@@ -105,9 +105,25 @@ def main() -> int:
             page.locator('[data-testid="nav-api-status"]').wait_for(state="visible", timeout=10000)
             badge_text = page.locator('[data-testid="nav-api-status"]').inner_text()
             assert "D1 Live API Connected" in badge_text, f"Unexpected badge text: {badge_text}"
+
+            # Direct shareable URL route -> /meera-weds-karthik (PIN-protected)
+            page.goto(f"{BASE_URL}/meera-weds-karthik", wait_until="networkidle")
+            page.locator('[data-testid="guest-pin-input"]').wait_for(state="visible", timeout=10000)
+
+            # Direct shareable URL route -> /ananya-weds-rohan -> toggle Live D1 -> AuthModal login
+            page.goto(f"{BASE_URL}/ananya-weds-rohan", wait_until="networkidle")
+            page.locator('[data-testid="nav-mode-toggle"]').click()
+            assert "Mode: Live D1" in page.locator('[data-testid="nav-mode-toggle"]').inner_text()
+            page.locator('[data-testid="nav-auth-btn"]').click()
+            page.locator('[data-testid="auth-modal"]').wait_for(state="visible", timeout=5000)
+            page.locator('[data-testid="auth-quickfill-couple"]').click()
+            page.locator('[data-testid="auth-submit-btn"]').click()
+            page.wait_for_timeout(400)
+            assert "COUPLE" in page.locator('[data-testid="nav-auth-btn"]').inner_text()
+
             assert not console_errors, f"Browser console errors: {console_errors}"
             browser.close()
-        print("[fullstack-e2e] Browser SPA + D1 Live API Connected badge PASS")
+        print("[fullstack-e2e] Browser SPA + Shareable URLs + Live D1 Mode + AuthModal PASS")
 
         # 2. Guest RSVP -> Multi-goal Order -> HMAC Webhook -> Receipt
         guest_opener = make_opener()

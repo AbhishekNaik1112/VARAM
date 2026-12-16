@@ -65,7 +65,7 @@ export function GuestCheckoutFlow({
   onClose,
   onOrderCreated,
 }: GuestCheckoutFlowProps) {
-  const { state, simulateGiftCheckout } = usePlatformStore();
+  const { state, dataMode, createLiveApiOrder, simulateGiftCheckout } = usePlatformStore();
 
   const [stage, setStage] = useState<CheckoutStage>('checkout');
   const [modalGoalIds] = useState<string[]>(() =>
@@ -250,13 +250,28 @@ export function GuestCheckoutFlow({
     setStage('upi');
   };
 
-  const handleSimulateUpiOutcome = (outcome: 'CAPTURED' | 'FAILED') => {
+  const handleSimulateUpiOutcome = async (outcome: 'CAPTURED' | 'FAILED') => {
     if (isSubmitting) {
       return;
     }
     setIsSubmitting(true);
     setCheckoutError(null);
     try {
+      if (dataMode === 'live' && outcome === 'CAPTURED') {
+        const result = await createLiveApiOrder(wedding.slug, {
+          guestName: guestName.trim(),
+          guestPhone,
+          guestEmail: guestEmail.trim() || null,
+          guestPan: needsPan && guestPan.trim() ? guestPan.trim().toUpperCase() : null,
+          relationship: relationship.trim() || 'Friend',
+          blessingMessage: blessingMessage.trim(),
+          feeBearer,
+          allocations,
+          typoConfirmed: requiresTypoConfirmation(giftTotalPaise) ? typoConfirmed : false,
+        });
+        onOrderCreated(result.order.id);
+        return;
+      }
       const result = simulateGiftCheckout({
         weddingId: wedding.id,
         guestName: guestName.trim(),
