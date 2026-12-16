@@ -14,14 +14,8 @@
     {
       "binding": "DB",
       "database_name": "varam-db",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "444c1f79-f7d9-40c8-9ca3-47c65f46b265",
       "migrations_dir": "db/migrations"
-    }
-  ],
-  "r2_buckets": [
-    {
-      "binding": "PROOFS_BUCKET",
-      "bucket_name": "varam-venue-proofs"
     }
   ],
   "triggers": {

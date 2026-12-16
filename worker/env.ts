@@ -2,7 +2,7 @@ import type { D1Database, Fetcher, R2Bucket } from '@cloudflare/workers-types';
 
 export interface Env {
   DB: D1Database;
-  PROOFS_BUCKET: R2Bucket;
+  PROOFS_BUCKET?: R2Bucket;
   ASSETS: Fetcher;
   APP_ENV: string;
   GST_REGISTERED_MODE: string;

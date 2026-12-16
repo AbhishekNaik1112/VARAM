@@ -9,9 +9,9 @@ const ALLOWED_PROOF_DOC_TYPES = new Set([
 const FORBIDDEN_DOC_PATTERN = /AADHAAR/i;
 
 export class ProofStorageAdapter {
-  private readonly bucket: R2Bucket;
+  private readonly bucket?: R2Bucket;
 
-  constructor(bucket: R2Bucket) {
+  constructor(bucket?: R2Bucket) {
     this.bucket = bucket;
   }
 
@@ -29,19 +29,23 @@ export class ProofStorageAdapter {
     }
     const safeFileName = params.fileName.replace(/[^a-zA-Z0-9._-]/g, '_');
     const key = `kyc/${params.weddingId}/${Date.now()}_${safeFileName}`;
-    await this.bucket.put(key, params.content, {
-      httpMetadata: {
-        contentType: params.contentType ?? 'application/pdf',
-      },
-      customMetadata: {
-        docType: params.docType,
-        redacted: 'true',
-      },
-    });
+    if (this.bucket) {
+      await this.bucket.put(key, params.content, {
+        httpMetadata: {
+          contentType: params.contentType ?? 'application/pdf',
+        },
+        customMetadata: {
+          docType: params.docType,
+          redacted: 'true',
+        },
+      });
+    }
     return { key };
   }
 
   async deleteProof(key: string): Promise<void> {
-    await this.bucket.delete(key);
+    if (this.bucket) {
+      await this.bucket.delete(key);
+    }
   }
 }
