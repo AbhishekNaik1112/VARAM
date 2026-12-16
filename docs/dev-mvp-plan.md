@@ -16,8 +16,8 @@
 | Milestone | Scope | Status |
 | --- | --- | --- |
 | **A — Prototype Cleanup & Git Init** | Fixed `CoupleBuilderTab.tsx` Add Event draft/error reset via TDD (`T5-ADV-19`), renamed package to `varam`, added `.gitignore`, `README.md`, docs, initialized Git (`main` → `AbhishekNaik1112/VARAM`) | Done |
-| **B — Free-Tier Static Preview Config** | Added `wrangler.jsonc` (`assets` + `run_worker_first: ["/api/*"]`); remote deploy gated on one-time user `npx wrangler login` | Configured locally |
-| **C — Full-Stack Dev MVP (TDD)** | Slice 1 (D1 schema + migrations + seed), Slice 2 (Hono API + Auth + RBAC), Slice 3 (Sandbox PG/KYC + HMAC webhooks + R2 + Crons), Slice 4 (Frontend API client + `D1 Live API Connected` + `e2e/run_fullstack_e2e.py`) | Done & Verified Locally |
+| **B — Free-Tier Live Hosting** | Configured `wrangler.jsonc` (`varam` Worker + `varam-db` D1 Free `444c1f79-f7d9-40c8-9ca3-47c65f46b265` + 3 Cron Triggers; R2 omitted for 100% card-free Free Tier) and deployed live at `https://varam.abhisheknaik1112.workers.dev` | Live |
+| **C — Full-Stack Dev MVP & Hardening (TDD)** | D1 schema + migrations + seed, Hono API + Auth + RBAC, Sandbox PG/KYC + HMAC webhooks + Crons, Full Live-D1 UI mode + `AuthModal`, shareable `/:slug` / `/couple` / `/admin` routing, IP rate limiting, Worker secrets (`SESSION_SECRET`, `WEBHOOK_HMAC_SECRET`), GitHub Actions CI, `62` unit/API tests + `110` Tier 1–5 E2E + full-stack D1 E2E | Done & Deployed |
 
 ## API Endpoints Implemented
 

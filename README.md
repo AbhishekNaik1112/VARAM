@@ -1,20 +1,22 @@
 # Varam
 
-Verified Indian wedding micro-site & multi-goal blessing registry — React/Vite SPA + Cloudflare Workers (Hono) + Cloudflare D1 Free + R2 Free Dev MVP.
+Verified Indian wedding micro-site & multi-goal blessing registry — React/Vite SPA + Cloudflare Workers (Hono) + Cloudflare D1 Free MVP.
 
+- **Live Deployment (100% Cloudflare Free Tier):** https://varam.abhisheknaik1112.workers.dev
 - **Repository:** https://github.com/AbhishekNaik1112/VARAM
 - **Architecture & Dev MVP Plan:** [docs/dev-mvp-plan.md](docs/dev-mvp-plan.md)
 
-## Implemented Architecture (100% Cloudflare Free Tier)
+## Implemented Architecture (100% Free Tier, Card-Free)
 
-- **Frontend (`src/`):** React 19 + Vite 8 + Tailwind CSS 4 + TypeScript across 3 surfaces (Guest Micro-Site, Couple Dashboard, Admin Portal), supporting both **Demo Mode (`localStorage`)** and **Live API Mode (`/api/*` + D1)** with automatic `/api/health` detection (`D1 Live API Connected` badge).
+- **Frontend (`src/`):** React 19 + Vite 8 + Tailwind CSS 4 + TypeScript across 3 surfaces (Guest Micro-Site, Couple Dashboard, Admin Portal), with:
+  - **Dual Data Mode:** **Demo Mode (`localStorage`)** and **Live D1 Mode (`/api/*` + D1)** toggleable in the header (`Mode: Demo` / `Mode: Live D1`) alongside an accessible **Dev Account Sign-In modal** (`AuthModal.tsx`).
+  - **Shareable URL Routing (`src/utils/urlRouter.ts`):** Direct paths for wedding micro-sites (`/:slug`, e.g., `/ananya-weds-rohan`, `/meera-weds-karthik`), `/couple/:slug`, and `/admin` with browser `popstate` sync.
 - **Worker API (`worker/`):** Hono router on Cloudflare Workers serving `/api/*` alongside static SPA assets:
-  - **Auth (`worker/auth.ts`):** PBKDF2 password hashing, HttpOnly D1-backed sessions (`varam_session`), dev magic-link flow, and `COUPLE` / `ADMIN` RBAC.
-  - **Public Routes (`worker/routes/public.ts`):** `/api/health`, `/api/weddings`, `/api/weddings/:slug` (PIN-protected redaction), `/verify-pin`, `/rsvps` (idempotent phone upsert), `/orders` (server-side fee split, `0%` pre-GST default, `>₹50k` PAN, `₹2L` cap), `/orders/:id/refund-request` (24h typo window).
-  - **Couple Routes (`worker/routes/couple.ts`):** Settings, ceremony events CRUD, max-5-goal CRUD (soft-archive if allocated), DigiLocker KYC resubmit, 48h emergency bank-change freeze, refund approval, wedding cancel + refund-all, and UTF-8 BOM formula-safe `/ledger.csv`.
-  - **Admin Routes (`worker/routes/admin.ts`):** Overview with `venue_fingerprint_hash` collision detection, KYC approve/reject, exception resolution (syncing order status), date shift, and manual scheduler trigger.
-  - **Adapters, Webhooks & Crons (`worker/adapters/`, `worker/routes/webhooks.ts`, `worker/cron.ts`):** Sandbox Cashfree/DigiLocker adapters, HMAC-SHA256 `POST /api/webhooks/cashfree` (idempotent by `pa_payment_id` + `email_outbox` queuing), R2 storage guard barring raw Aadhaar uploads (Aadhaar Act `§29`), and 3 CF Cron Triggers (15-min stuck `PENDING` recon, T+15 auto-lock, 30d proof purge preserving `audit_logs`).
-- **Database (`db/`):** Drizzle ORM + SQL migrations (`db/migrations/0001_initial.sql`) on Cloudflare D1 (`5 GB` Free Tier) with idempotent seed loader (`db/seed.ts`).
+  - **Rate Limiting (`worker/middleware/rateLimit.ts`):** Per-IP sliding-window protection on `/api/auth/login`, `/api/auth/magic-link`, and `/api/weddings/:slug/orders` returning `429` + `Retry-After` + `X-RateLimit-Remaining`.
+  - **Auth (`worker/auth.ts`):** PBKDF2 password hashing, HttpOnly D1 sessions (`varam_session`), dev magic-link flow, and `COUPLE` / `ADMIN` RBAC using Cloudflare secrets (`SESSION_SECRET`, `WEBHOOK_HMAC_SECRET`).
+  - **Public, Couple & Admin Routes (`worker/routes/`):** PIN-gated micro-sites, idempotent RSVPs, server-side fee split (`0%` pre-GST), `>₹50k` PAN, `₹2L` cap, 24h refund requests, max-5 goals, 48h emergency bank freeze, UTF-8 BOM formula-safe CSV export, KYC approve/reject, exception sync, and 3 Cron Triggers (`worker/cron.ts`).
+- **Database (`db/`):** Drizzle ORM + SQL migrations (`db/migrations/0001_initial.sql`) on **Cloudflare D1 Free** (`5 GB`, card-free).
+- **CI (`.github/workflows/ci.yml`):** Free-tier GitHub Actions pipeline running `typecheck`, `npm test` (`62` tests), and `npm run build` on every push/PR to `main`.
 - **Commercial / Regulatory Note:** Phase 0 live PG underwriting, rate-card negotiation, GST registration, and real-money pilot weddings are parked; payment and KYC flows run purely against Sandbox/Simulator adapters.
 
 ## Quick Start
@@ -40,7 +42,7 @@ npm run dev:worker   # Serves SPA + /api/* + local D1 via wrangler dev
 # Typecheck frontend & Worker/DB
 npm run typecheck
 
-# Unit, D1 schema, API, HMAC webhook & Cron tests (59 tests)
+# Unit, D1 schema, API, HMAC webhook, URL router & rate-limit tests (62 tests)
 npm test
 
 # Production build
